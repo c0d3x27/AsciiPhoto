@@ -7,6 +7,7 @@ import io
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from PIL import Image
 
@@ -99,6 +100,13 @@ class CommandLineTests(unittest.TestCase):
                 self.assertEqual(main([str(path), "-o", str(output), "--width", "8"]), 0)
             self.assertTrue(output.exists())
             self.assertEqual(output.read_text(), text.getvalue())
+
+    def test_piped_stdout_handles_broken_pipe(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "photo.png"
+            Image.new("RGB", (6, 6), "red").save(path)
+            with patch("builtins.print", side_effect=BrokenPipeError):
+                self.assertEqual(main([str(path)]), 0)
 
     def test_output_cannot_overwrite_input_image(self):
         with tempfile.TemporaryDirectory() as temp:
