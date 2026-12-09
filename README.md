@@ -1,19 +1,37 @@
+<div align="center">
+
+<img src="github-rsc/21a1cbee-fce2-4015-8bf9-22148bb51164.png" width="72" alt="AsciiPhoto icon">
+
+# AsciiPhoto
+
+**Make photos into beautiful ASCII art — straight from your terminal.**
+
+A lightweight, offline Python CLI for turning PNGs, JPEGs and more into customizable, text-based art. No login, no uploads, no complicated setup.
+
+[![Tests](https://github.com/c0d3x27/AsciiPhoto/actions/workflows/tests.yml/badge.svg)](https://github.com/c0d3x27/AsciiPhoto/actions/workflows/tests.yml)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/c0d3x27/AsciiPhoto?style=flat&logo=github&label=stars)](https://github.com/c0d3x27/AsciiPhoto/stargazers)
+
+</div>
+
 <p align="center">
-  <img src="github-rsc/21a1cbee-fce2-4015-8bf9-22148bb51164.png" width="96" alt="AsciiPhoto logo">
+  <img src="github-rsc/asciiphoto-showcase.svg" alt="Before and after: a mountain photograph rendered as ASCII art in a terminal" width="100%">
 </p>
 
-<h1 align="center">AsciiPhoto</h1>
-<p align="center"><strong>Turn any local photo into ASCII art in your terminal.</strong><br>One command. Adjustable detail. Optional color. No account or API key.</p>
-
 <p align="center">
-  <a href="https://github.com/c0d3x27/AsciiPhoto/actions/workflows/tests.yml"><img src="https://github.com/c0d3x27/AsciiPhoto/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="GPL-3.0"></a>
-  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB" alt="Python 3.10 or later">
+  <strong>Fast · Local · Simple</strong><br>
+  <a href="#quick-start">Get started</a> ·
+  <a href="#examples">Explore examples</a> ·
+  <a href="#options">CLI options</a> ·
+  <a href="#development-and-contributions">Contribute</a>
 </p>
 
-<p align="center">
-  <img src="github-rsc/asciiphoto.2018.gif" alt="Original AsciiPhoto demo animation" width="760">
-</p>
+<details>
+<summary><strong>See the original animated demo</strong></summary>
+<br>
+<p align="center"><img src="github-rsc/asciiphoto.2018.gif" alt="AsciiPhoto original animated demonstration" width="760"></p>
+</details>
 
 ## Quick start
 
@@ -80,6 +98,16 @@ Supported formats depend on Pillow and commonly include **PNG, JPEG, GIF, WebP, 
 AsciiPhoto applies EXIF orientation, composites transparency, resizes the image with high-quality Lanczos filtering, and converts pixel brightness into printable characters. Because terminal characters are usually taller than they are wide, the default 0.5 aspect correction helps keep images from looking stretched. Optional ANSI color retains each character's approximate original color.
 
 The implementation is deliberately small and built on [Pillow](https://pillow.readthedocs.io/). It runs locally on Windows, macOS, and Linux.
+
+## Why AsciiPhoto?
+
+- **Offline by default:** your images stay on your machine.
+- **Great for terminals:** output width and character proportions are adjustable.
+- **Made for sharing:** pipe the output into another tool or save it as a UTF-8 text file.
+- **Optional truecolor:** use `--color` for terminals with 24-bit ANSI color support.
+- **Small and hackable:** a single Python module powered by Pillow.
+
+If it helps your workflow or inspires a project, [**star AsciiPhoto**](https://github.com/c0d3x27/AsciiPhoto) to help other people discover it.
 
 ## Development and contributions
 
