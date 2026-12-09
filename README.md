@@ -79,11 +79,11 @@ Supported formats depend on Pillow and commonly include **PNG, JPEG, GIF, WebP, 
 | --- | --- |
 | `-w`, `--width 60` | Output width in characters, from 1 to 240 |
 | `-o`, `--output FILE` | Save UTF-8 output instead of printing to stdout |
-| `--palette standard\\|classic` | Choose the character ramp |
+| `--palette` | Choose `standard` or `classic` character ramp |
 | `--char-aspect 0.5` | Adjust terminal character proportions (default 0.5) |
 | `--contrast` | Stretch grayscale levels for better visibility |
 | `--invert` | Reverse dark and light characters |
-| `--background white\\|black` | Background for transparent areas |
+| `--background` | Use `white` or `black` for transparent pixels |
 | `--color` | Include 24-bit ANSI foreground color escapes |
 | `--help` | See all options |
 
