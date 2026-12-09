@@ -1,5 +1,5 @@
 <p align="center">
-<img src="github-rsc/21a1cbee-fce2-4015-8bf9-22148bb51164.png" width="100" hight="100"> </p>
+<img src="github-rsc/21a1cbee-fce2-4015-8bf9-22148bb51164.png" width="100" height="100"> </p>
 
 <p align="center">
   <a href="https://www.python.org/">
@@ -12,7 +12,7 @@
 </p>
 
 # Convert Photos into Ascii images using Python
-<img src="github-rsc/asciiphoto.2018.gif" width="900" hight="100">
+<img src="github-rsc/asciiphoto.2018.gif" width="900" height="100">
 
 ## Contents
 - [What AsciiPhoto is?](#what-asciiphoto-is)
@@ -27,7 +27,7 @@
 - For example, when the following image of Instagram logo -
 
 <p align="center">
-<img src="PhotoSample.png" width="500" hight="100"> </p>
+<img src="PhotoSample.png" width="500" height="100"> </p>
 
 is passed as a parameter into **AsciiPhoto**, the following output is observed -
 ```
