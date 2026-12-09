@@ -12,8 +12,12 @@
 </div>
 
 <p align="center">
-  <img src="github-rsc/asciiphoto-showcase.svg" alt="Before and after: a mountain photograph rendered as ASCII art in a terminal" width="100%">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="github-rsc/asciiphoto-showcase.svg">
+    <img src="github-rsc/asciiphoto-demo.gif" alt="Illustrative six-frame animation: a mountain landscape is transformed into ASCII art in a terminal using the AsciiPhoto command" width="620">
+  </picture>
 </p>
+<p align="center"><sub>Illustrative before-and-after demo · The CLI prints the completed ASCII art.</sub></p>
 
 <p align="center">
   <strong>Fast · Local · Simple</strong><br>
