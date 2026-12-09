@@ -27,12 +27,6 @@
   <a href="#development-and-contributions">Contribute</a>
 </p>
 
-<details>
-<summary><strong>See the original animated demo</strong></summary>
-<br>
-<p align="center"><img src="github-rsc/asciiphoto.2018.gif" alt="AsciiPhoto original animated demonstration" width="760"></p>
-</details>
-
 ## Quick start
 
 **Requires Python 3.10 or newer.** Clone once and install the command:
