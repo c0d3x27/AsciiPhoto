@@ -1,1 +1,1 @@
-pip install pillow
+Pillow>=10,<14
