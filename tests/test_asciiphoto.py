@@ -100,6 +100,17 @@ class CommandLineTests(unittest.TestCase):
             self.assertTrue(output.exists())
             self.assertEqual(output.read_text(), text.getvalue())
 
+    def test_output_cannot_overwrite_input_image(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "photo.png"
+            Image.new("RGB", (6, 6), "red").save(path)
+            before = path.read_bytes()
+            errors = io.StringIO()
+            with contextlib.redirect_stderr(errors):
+                self.assertEqual(main([str(path), "--output", str(path)]), 1)
+            self.assertIn("must not overwrite", errors.getvalue())
+            self.assertEqual(path.read_bytes(), before)
+
     def test_invalid_image_is_reported(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "bad.png"
