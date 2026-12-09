@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asciiphoto-c0d3x27"
+version = "1.0.0"
+description = "Create readable ASCII art from local images in the terminal"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-only"
+keywords = ["ascii", "ascii-art", "image", "terminal", "pillow"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Environment :: Console",
+  "Topic :: Multimedia :: Graphics :: Graphics Conversion",
+  "Topic :: Terminals",
+]
+dependencies = ["Pillow>=10,<14"]
+
+[project.scripts]
+ascii-photo = "AsciiPhoto:main"
+
+[project.urls]
+Homepage = "https://github.com/c0d3x27/AsciiPhoto"
+Issues = "https://github.com/c0d3x27/AsciiPhoto/issues"
+
+[tool.setuptools]
+py-modules = ["AsciiPhoto"]
