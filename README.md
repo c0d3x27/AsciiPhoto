@@ -1,135 +1,95 @@
 <p align="center">
-<img src="github-rsc/21a1cbee-fce2-4015-8bf9-22148bb51164.png" width="100" height="100"> </p>
-
-<p align="center">
-  <a href="https://www.python.org/">
-  <img alt="Built With Python" src="https://img.shields.io/badge/built_with-python-ff69b4.svg?style=plastic" />
-  </a>
-  <a href="https://github.com/c0d3x27/AsciiPhoto/blob/master/LICENSE">
-  <img alt="GPL-3.0 License" src="https://img.shields.io/badge/license-GPL_3.0-green.svg?style=plastic" />
-  </a>
-  <br/>
+  <img src="github-rsc/21a1cbee-fce2-4015-8bf9-22148bb51164.png" width="96" alt="AsciiPhoto logo">
 </p>
 
-# Convert Photos into Ascii images using Python
-<img src="github-rsc/asciiphoto.2018.gif" width="900" height="100">
-
-## Contents
-- [What AsciiPhoto is?](#what-asciiphoto-is)
-- [How AsciiPhoto works](#how-asciiphoto-works)
-- [How to use AsciiPhoto](#how-to-use-asciiphoto)
-- [Future Plans](#future-plans)
-
-# What AsciiPhoto is?
-
-**AsciiPhoto** is a python script that takes in as input an image, and returns a text output that resembles the input image. In other words, it replicates an image with certain characters.
-
-- For example, when the following image of Instagram logo -
+<h1 align="center">AsciiPhoto</h1>
+<p align="center"><strong>Turn any local photo into ASCII art in your terminal.</strong><br>One command. Adjustable detail. Optional color. No account or API key.</p>
 
 <p align="center">
-<img src="PhotoSample.png" width="500" height="100"> </p>
+  <a href="https://github.com/c0d3x27/AsciiPhoto/actions/workflows/tests.yml"><img src="https://github.com/c0d3x27/AsciiPhoto/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="GPL-3.0"></a>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB" alt="Python 3.10 or later">
+</p>
 
-is passed as a parameter into **AsciiPhoto**, the following output is observed -
-```
-,,,,,,,,?@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@?,,,,,,,,
-,,,,,,@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@,,,,,,
-,,,,@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@,,,,
-,,,@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@,,,
-,,@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@,,
-,:@@@@@@,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,@@@@@@,,
-,@@@@@%,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,S@@@@@,
-,@@@@@,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,:@@@@@@@*,@@@@@,
-%@@@@,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,@@@@@@@@@,,@@@@?
-@@@@@,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,@@@@@@@@@,,@@@@@
-@@@@@,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,@@@@@@@@@,,@@@@@
-@@@@@,,,,,,,,,,,,,,,,,,,,,,:*SS*:,,,,,,,,,,,@@@@@@@@@,,@@@@@
-@@@@@,,,,,,,,,,,,,,,,,,,*@@@@@@@@@@*,,,,,,,,@@@@@@@@@,,@@@@@
-@@@@@,,,,,,,,,,,,,,,,,@@@@@@@@@@@@@@@@,,,,,,@@@@@@@@@,,@@@@@
-@@@@@,,,,,,,,,,,,,,,@@@@@@@@@@@@@@@@@@@@,,,,@@@@@@@@@,,@@@@@
-@@@@@,,,,,,,,,,,,,S@@@@@@@@@@@@@@@@@@@@@@%,,,@@@@@@@:,,@@@@@
-@@@@@,,,,,,,,,,,,+@@@@@@@@@*,,,,*@@@@@@@@@;,,,,,,,,,,,,@@@@@
-@@@@@,,,,,,,,,,,+@@@@@@@,,,,,,,,,,,:@@@@@@@;,,,,,,,,,,,@@@@@
-@@@@@,,,,,,,,,,S@@@@@@,,,,,,,,,,,,,,,,@@@@@@%,,,,,,,,,,@@@@@
-@@@@@,,,,,,,,,,@@@@@@,,,,,,,,,,,,,,,,,,@@@@@@,,,,,,,,,,@@@@@
-@@@@@,,,,,,,,,@@@@@@,,,,,,,,,,,,,,,,,,,,@@@@@@,,,,,,,,,@@@@@
-@@@@@@@@@@@@@@@@@@@,,,,,,,,;#@@@;,,,,,,,,@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@,,,,,,,:,,#@@@@@S,,,,,,,@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@,,,,,,,,,,,,@@@@@@,,,,,,@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@,,,,,,,,,,,,,*@@@@@@,,,,,:@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@,,,,,:,,,,,,,,@@@@@@S,,,,,@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@,,,,,,,,,,,,,,@@@@@@@,,,,,@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@+,,,,:,,,,,,,,,@@@@@@@;,,,,*@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@,,,,,_S,,,,,,,,@@@@@@@@,,,,,@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@,,,,,@@,,,,,,,@@@@@@@@@,,,,,@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@,,,,,@@@*,,,,@@@@@@@@@@,,,,,@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@,,,,,@@@@@@@@@@@@@@@@@@,,,,,@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@+,,,,;@@@@@@@@@@@@@@@@;,,,,*@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@,,,,,@@@@@@@@@@@@@@@@,,,,,@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@,,,,,S@@@@@@@@@@@@@@S,,,,,@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@,,,,,,@@@@@@@@@@@@@@,,,,,:@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@,,,,,,@@@@@@@@@@@@,,,,,,@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@,,,,,,,S@@@@@@@@S,,,,,,,@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@,,,,,,,,;@@@_;,,,,,,,,@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@,,,,,,,,,,,,,,,,,,,,@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@,,,,,,,,,,,,,,,,,,@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@,,,,,,,,,,,,,,,,@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@,,,,,,,,,,,:@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@+,,,,*@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@?
-,@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@,
-,@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@,
-,,@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@,,
-,,@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@,,
-,,,@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@,,,
-,,,,@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@,,,,
-,,,,,:@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@,,,,,,
-,,,,,,,,%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@?,,,,,,,,
-```
+<p align="center">
+  <img src="github-rsc/asciiphoto.2018.gif" alt="Original AsciiPhoto demo animation" width="760">
+</p>
 
--------------------------------------------------------------------------------------------------------
-# How AsciiPhoto works
+## Quick start
 
-AsciiPhoto works in a rather simple and intuitive way. Here's the algorithm -
+**Requires Python 3.10 or newer.** Clone once and install the command:
 
-  -  Resize the image to a standard dimension, while maintaining aspect ratio
-  -  Convert to grayscale (the reason for doing so is because characters are replaced based on their intensity)
-  -  Create list of special characters to replace pixels with
-  -  Classify and divide pixels into buckets or groups, based on their intensity
-  -  Replace all pixels in a bucket with the corresponding special character
-  -  Print the text into terminal or write into a file
-  -  Done
-
--------------------------------------------------------------------------------------------------------
-# How to use AsciiPhoto
-
-Clone the project
 ```bash
-  $ git clone https://github.com/c0d3x27/AsciiPhoto.git
+git clone https://github.com/c0d3x27/AsciiPhoto.git
+cd AsciiPhoto
+python -m pip install .
+ascii-photo PhotoSample.png
 ```
-Go to the project directory
-```bash
-  $ cd AsciiPhoto
-```
-Install dependencies
-```bash
-  $ pip install pillow
-```
-Run the python script, and pass the image path as the parameter
-```bash
-  $ python AsciiPhoto.py `image_path`
-```
-The script will print the output in the terminal, and will also write into a file `img.txt` in the same directory as the `AsciiPhoto.py`
 
-Done! 
+Prefer not to install the CLI? Run the original Python script directly:
 
--------------------------------------------------------------------------------------------------------
-# Future Plans
+```bash
+python -m pip install -r requirements.txt
+python AsciiPhoto.py PhotoSample.png
+```
 
-  -  Alternatively support colored outputs by printing the text onto an image
+On Windows, use `py` instead of `python` if necessary. Works offline after installation; files stay on your machine.
+
+## Examples
+
+```bash
+# More detail (up to 240 characters across)
+ascii-photo portrait.jpg --width 100
+
+# Save a text file instead of printing
+ascii-photo portrait.jpg --width 80 --output portrait.txt
+
+# Truecolor in a terminal that supports 24-bit ANSI color
+ascii-photo sunset.png --width 80 --color
+
+# Improve contrast for low-contrast photos
+ascii-photo landscape.webp --contrast
+
+# Reverse light/dark characters for a different terminal theme
+ascii-photo photo.jpg --invert --background black
+
+# Classic character palette from the original AsciiPhoto
+ascii-photo photo.jpg --palette classic
+```
+
+Supported formats depend on Pillow and commonly include **PNG, JPEG, GIF, WebP, BMP, and TIFF**. For animated images, the first frame is rendered. EXIF orientation is respected, and transparent pixels are composited onto white (or black with `--background black`). Images are only read locally, never uploaded.
+
+### Options
+
+| Flag | What it does |
+| --- | --- |
+| `-w`, `--width 60` | Output width in characters, from 1 to 240 |
+| `-o`, `--output FILE` | Save UTF-8 output instead of printing to stdout |
+| `--palette standard\\|classic` | Choose the character ramp |
+| `--char-aspect 0.5` | Adjust terminal character proportions (default 0.5) |
+| `--contrast` | Stretch grayscale levels for better visibility |
+| `--invert` | Reverse dark and light characters |
+| `--background white\\|black` | Background for transparent areas |
+| `--color` | Include 24-bit ANSI foreground color escapes |
+| `--help` | See all options |
+
+**Note:** Unlike the old script, AsciiPhoto no longer silently overwrites `img.txt` every run. Use `--output img.txt` to save a file. Standard output stays clean for piping, e.g. `ascii-photo image.png | less -S`. Color codes are output only if you explicitly use `--color`.
+
+## How it works
+
+AsciiPhoto applies EXIF orientation, composites transparency, resizes the image with high-quality Lanczos filtering, and converts pixel brightness into printable characters. Because terminal characters are usually taller than they are wide, the default 0.5 aspect correction helps keep images from looking stretched. Optional ANSI color retains each character's approximate original color.
+
+The implementation is deliberately small and built on [Pillow](https://pillow.readthedocs.io/). It runs locally on Windows, macOS, and Linux.
+
+## Development and contributions
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
+
+PRs for real bugs, accessibility, performance, portability, and focused new features are welcome. Please include a before/after example, a regression test when appropriate, and update the README for new flags. Avoid committing user photos or other private files.
+
+## License
+
+[GNU GPL v3](LICENSE). Original project and author: [c0d3x27](https://github.com/c0d3x27). This project is not affiliated with any image service and does not transmit images to a server.
