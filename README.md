@@ -1,18 +1,14 @@
 <div align="center">
-
-<img src="github-rsc/21a1cbee-fce2-4015-8bf9-22148bb51164.png" width="72" alt="AsciiPhoto icon">
-
-# AsciiPhoto
-
-**Make photos into beautiful ASCII art — straight from your terminal.**
-
-A lightweight, offline Python CLI for turning PNGs, JPEGs and more into customizable, text-based art. No login, no uploads, no complicated setup.
-
-[![Tests](https://github.com/c0d3x27/AsciiPhoto/actions/workflows/tests.yml/badge.svg)](https://github.com/c0d3x27/AsciiPhoto/actions/workflows/tests.yml)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/c0d3x27/AsciiPhoto?style=flat&logo=github&label=stars)](https://github.com/c0d3x27/AsciiPhoto/stargazers)
-
+  <img src="github-rsc/21a1cbee-fce2-4015-8bf9-22148bb51164.png" width="72" alt="AsciiPhoto icon">
+  <h1>AsciiPhoto</h1>
+  <p><strong>Make photos into beautiful ASCII art — straight from your terminal.</strong></p>
+  <p>A lightweight, offline Python CLI for turning PNGs, JPEGs and more into customizable, text-based art.<br>No login, no uploads, no complicated setup.</p>
+  <p>
+    <a href="https://github.com/c0d3x27/AsciiPhoto/actions/workflows/tests.yml"><img src="https://github.com/c0d3x27/AsciiPhoto/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+    <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&amp;logoColor=white" alt="Python 3.10 or later"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="GPL-3.0"></a>
+    <a href="https://github.com/c0d3x27/AsciiPhoto/stargazers"><img src="https://img.shields.io/github/stars/c0d3x27/AsciiPhoto?style=flat&amp;logo=github&amp;label=stars" alt="GitHub stars"></a>
+  </p>
 </div>
 
 <p align="center">
