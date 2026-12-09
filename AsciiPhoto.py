@@ -139,11 +139,11 @@ def main(argv: list[str] | None = None) -> int:
         else:
             args.output.write_text(art + "\n", encoding="utf-8")
             print(f"Saved ASCII art to {args.output}", file=sys.stderr)
+    except BrokenPipeError:
+        return 0
     except (OSError, ValueError, Image.DecompressionBombError) as error:
         print(f"ascii-photo: {error}", file=sys.stderr)
         return 1
-    except BrokenPipeError:
-        return 0
     return 0
 
 
