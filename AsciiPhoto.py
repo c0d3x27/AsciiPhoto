@@ -1,86 +1,151 @@
-from PIL import Image
+"""AsciiPhoto: turn a local image into terminal-friendly ASCII art."""
 
-ASCII_CHARS = ['.',',',':',';','+','*','?','%','S','#','_','@']
-ASCII_CHARS = ASCII_CHARS[::-1]
+from __future__ import annotations
 
-'''
-method resize():
-    - takes as parameters the image, and the final width
-    - resizes the image into the final width while maintaining aspect ratio
-'''
-def resize(image, new_width=60):
-    (old_width, old_height) = image.size
-    aspect_ratio = old_height/old_width
-    new_height = int(aspect_ratio * new_width)
-    new_dim = (new_width, new_height)
-    new_image = image.resize(new_dim)
-    return new_image
-'''
-method grayscalify():
-    - takes an image as a parameter
-    - return the grayscale version of the image
-'''
-def grayscalify(image):
-    return image.convert('L')
+import argparse
+import sys
+from pathlib import Path
 
-'''
-method modify():
-    - replaces every pixel with a character whose intensity is similar
-'''
-def modify(image, buckets=25):
-    initial_pixels = list(image.getdata())
-    new_pixels = [ASCII_CHARS[pixel_value//buckets] for pixel_value in initial_pixels]
-    return ''.join(new_pixels)
+from PIL import Image, ImageOps
 
-'''
-method do():
-    - does all the work by calling all the above functions
-'''
-def do(image, new_width=60):
-    image = resize(image)
-    image = grayscalify(image)
+# Characters run from darkest to lightest. Spaces are intentional.
+PALETTES = {
+    "standard": "@%#*+=-:. ",
+    "classic": "@_#S%?*+;:,.",
+}
+MAX_WIDTH = 240
+MAX_CELLS = 250_000
 
-    pixels = modify(image)
-    len_pixels = len(pixels)
 
-    # Construct the image from the character list
-    new_image = [pixels[index:index+new_width] for index in range(0, len_pixels, new_width)]
+def resize(image: Image.Image, new_width: int = 60, char_aspect: float = 0.5) -> Image.Image:
+    """Resize for terminal characters, which are taller than they are wide."""
+    if not 1 <= new_width <= MAX_WIDTH:
+        raise ValueError(f"width must be between 1 and {MAX_WIDTH}")
+    if not 0 < char_aspect <= 2:
+        raise ValueError("character aspect ratio must be greater than 0 and at most 2")
+    if image.width < 1 or image.height < 1:
+        raise ValueError("image dimensions must be positive")
+    height = max(1, round(image.height / image.width * new_width * char_aspect))
+    if new_width * height > MAX_CELLS:
+        raise ValueError("result would be too large; try a smaller --width or --char-aspect")
+    return image.resize((new_width, height), Image.Resampling.LANCZOS)
 
-    return '\n'.join(new_image)
 
-'''
-method runner():
-    - takes as parameter the image path and runs the above code
-    - handles exceptions as well
-    - provides alternative output options
-'''
-def runner(path):
-    image = None
+def grayscalify(image: Image.Image) -> Image.Image:
+    """Return the image's luminance channel."""
+    return image.convert("L")
+
+
+def modify(image: Image.Image, buckets: int = 25) -> str:
+    """Legacy helper: map grayscale pixels to the classic dark-to-light ramp."""
+    if buckets < 1:
+        raise ValueError("buckets must be positive")
+    ramp = PALETTES["classic"]
+    return "".join(ramp[min(len(ramp) - 1, value // buckets)] for value in grayscalify(image).tobytes())
+
+
+def _rgb_on_background(image: Image.Image, background: str) -> Image.Image:
+    if image.mode == "RGB":
+        return image.copy()
+    rgba = image.convert("RGBA")
+    base_color = (255, 255, 255, 255) if background == "white" else (0, 0, 0, 255)
+    base = Image.new("RGBA", rgba.size, base_color)
+    return Image.alpha_composite(base, rgba).convert("RGB")
+
+
+def to_ascii(
+    image: Image.Image,
+    width: int = 60,
+    *,
+    char_aspect: float = 0.5,
+    palette: str = "standard",
+    invert: bool = False,
+    contrast: bool = False,
+    color: bool = False,
+    background: str = "white",
+) -> str:
+    """Render a PIL image as text, optionally with ANSI truecolor escapes."""
+    if palette not in PALETTES:
+        raise ValueError(f"unknown palette: {palette}")
+    if background not in ("white", "black"):
+        raise ValueError("background must be white or black")
+    rgb = _rgb_on_background(image, background)
+    small = resize(rgb, width, char_aspect)
+    gray = grayscalify(small)
+    if contrast:
+        gray = ImageOps.autocontrast(gray)
+    ramp = PALETTES[palette][::-1] if invert else PALETTES[palette]
+    pixels = gray.tobytes()
+    colors = small.tobytes() if color else None
+    rows: list[str] = []
+    for y in range(small.height):
+        parts: list[str] = []
+        for x in range(width):
+            i = y * width + x
+            char = ramp[pixels[i] * (len(ramp) - 1) // 255]
+            if colors is not None:
+                red, green, blue = colors[i * 3 : i * 3 + 3]
+                char = f"\x1b[38;2;{red};{green};{blue}m{char}\x1b[0m"
+            parts.append(char)
+        rows.append("".join(parts))
+    return "\n".join(rows)
+
+
+def do(image: Image.Image, new_width: int = 60) -> str:
+    """Backwards-compatible convenience function for rendering an image."""
+    return to_ascii(image, width=new_width, palette="classic")
+
+
+def runner(path: str | Path, new_width: int = 60) -> str:
+    """Read an image, respect EXIF orientation, and return rendered ASCII."""
+    with Image.open(path) as source:
+        oriented = ImageOps.exif_transpose(source)
+        return do(oriented, new_width)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="ascii-photo",
+        description="Convert a local image into readable ASCII art.",
+    )
+    parser.add_argument("image", type=Path, help="input image (PNG, JPEG, GIF, WebP, etc.)")
+    parser.add_argument("-w", "--width", type=int, default=60, help="characters per line (1–240; default: 60)")
+    parser.add_argument("-o", "--output", type=Path, help="write output to this file instead of stdout")
+    parser.add_argument("--char-aspect", type=float, default=0.5, help="terminal character height correction (default: 0.5)")
+    parser.add_argument("--palette", choices=sorted(PALETTES), default="standard", help="ASCII character palette")
+    parser.add_argument("--invert", action="store_true", help="invert dark and light characters")
+    parser.add_argument("--contrast", action="store_true", help="auto-stretch luminance contrast")
+    parser.add_argument("--color", action="store_true", help="add ANSI truecolor for compatible terminals")
+    parser.add_argument("--background", choices=["white", "black"], default="white", help="background for transparent images")
+    args = parser.parse_args(argv)
+
     try:
-        image = Image.open(path)
-    except Exception:
-        print("Unable to find image in",path)
-        #print(e)
-        return
-    image = do(image)
+        if args.output is not None and args.output.resolve() == args.image.resolve():
+            raise ValueError("output must not overwrite the input image")
+        with Image.open(args.image) as source:
+            oriented = ImageOps.exif_transpose(source)
+            art = to_ascii(
+                oriented,
+                width=args.width,
+                char_aspect=args.char_aspect,
+                palette=args.palette,
+                invert=args.invert,
+                contrast=args.contrast,
+                color=args.color,
+                background=args.background,
+            )
+        if args.output is None:
+            print(art)
+        else:
+            args.output.write_text(art + "\n", encoding="utf-8")
+            print(f"Saved ASCII art to {args.output}", file=sys.stderr)
+    except BrokenPipeError:
+        return 0
+    except (OSError, ValueError, Image.DecompressionBombError) as error:
+        print(f"ascii-photo: {error}", file=sys.stderr)
+        return 1
+    return 0
 
-    # To print on console
-    print(image)
 
-    # Else, to write into a file
-    # Note: This text file will be created by default under
-    #       the same directory as this python file,
-    #       NOT in the directory from where the image is pulled.
-    f = open('img.txt','w')
-    f.write(image)
-    f.close()
-
-'''
-method main():
-    - reads input from console
-    - profit
-'''
-if __name__ == '__main__':
-    import sys
-    path = sys.argv[1]
-runner(path)
+if __name__ == "__main__":
+    raise SystemExit(main())
