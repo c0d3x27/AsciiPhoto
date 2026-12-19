@@ -119,6 +119,23 @@ class CommandLineTests(unittest.TestCase):
             self.assertIn("must not overwrite", errors.getvalue())
             self.assertEqual(path.read_bytes(), before)
 
+    def test_output_cannot_overwrite_hard_link_to_input_image(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "photo.png"
+            output = Path(temp) / "alias.txt"
+            Image.new("RGB", (6, 6), "red").save(path)
+            before = path.read_bytes()
+            try:
+                output.hardlink_to(path)
+            except OSError as error:
+                self.skipTest(f"hard links unavailable: {error}")
+            errors = io.StringIO()
+            with contextlib.redirect_stderr(errors):
+                self.assertEqual(main([str(path), "--output", str(output)]), 1)
+            self.assertIn("must not overwrite", errors.getvalue())
+            self.assertEqual(path.read_bytes(), before)
+            self.assertEqual(output.read_bytes(), before)
+
     def test_invalid_image_is_reported(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "bad.png"
