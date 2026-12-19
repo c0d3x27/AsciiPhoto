@@ -87,6 +87,8 @@ Supported formats depend on Pillow and commonly include **PNG, JPEG, GIF, WebP, 
 
 **Note:** Unlike the old script, AsciiPhoto no longer silently overwrites `img.txt` every run. Use `--output img.txt` to save a file. Standard output stays clean for piping, e.g. `ascii-photo image.png | less -S`. Color codes are output only if you explicitly use `--color`.
 
+**Output safety:** `--output FILE` replaces an existing separate file. AsciiPhoto refuses an output path that refers to the same input image, including a symbolic or hard link. Use a distinct output file; shell redirection (`> FILE`) is handled by the shell before AsciiPhoto starts and does not have this protection.
+
 ## How it works
 
 AsciiPhoto applies EXIF orientation, composites transparency, resizes the image with high-quality Lanczos filtering, and converts pixel brightness into printable characters. Because terminal characters are usually taller than they are wide, the default 0.5 aspect correction helps keep images from looking stretched. Optional ANSI color retains each character's approximate original color.
