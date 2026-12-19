@@ -136,6 +136,35 @@ class CommandLineTests(unittest.TestCase):
             self.assertEqual(path.read_bytes(), before)
             self.assertEqual(output.read_bytes(), before)
 
+    def test_output_cannot_overwrite_symbolic_link_to_input_image(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "photo.png"
+            output = Path(temp) / "alias.txt"
+            Image.new("RGB", (6, 6), "red").save(path)
+            before = path.read_bytes()
+            try:
+                output.symlink_to(path)
+            except (OSError, NotImplementedError) as error:
+                self.skipTest(f"symbolic links unavailable: {error}")
+            errors = io.StringIO()
+            with contextlib.redirect_stderr(errors):
+                self.assertEqual(main([str(path), "--output", str(output)]), 1)
+            self.assertIn("must not overwrite", errors.getvalue())
+            self.assertEqual(path.read_bytes(), before)
+            self.assertTrue(output.is_symlink())
+
+    def test_explicit_output_can_replace_separate_file(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "photo.png"
+            output = Path(temp) / "art.txt"
+            Image.new("RGB", (6, 6), "black").save(path)
+            before = path.read_bytes()
+            output.write_text("old output", encoding="utf-8")
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(main([str(path), "--width", "6", "--output", str(output)]), 0)
+            self.assertEqual(output.read_text(encoding="utf-8"), "@@@@@@\n@@@@@@\n@@@@@@\n")
+            self.assertEqual(path.read_bytes(), before)
+
     def test_invalid_image_is_reported(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "bad.png"
