@@ -120,7 +120,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
-        if args.output is not None and args.output.resolve() == args.image.resolve():
+        if args.output is not None and (
+            args.output.resolve() == args.image.resolve()
+            or (args.output.exists() and args.image.samefile(args.output))
+        ):
             raise ValueError("output must not overwrite the input image")
         with Image.open(args.image) as source:
             oriented = ImageOps.exif_transpose(source)
